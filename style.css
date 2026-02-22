@@ -1,0 +1,310 @@
+/* Reset أساسي */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Cairo', sans-serif;
+}
+
+/* الفيديو كخلفية */
+#background-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(5px) brightness(0.6); /* ضبابية مع إظهار العناصر */
+    z-index: -1;
+}
+
+/* الجروب الرئيسي */
+.love-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 350px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 20px rgba(255, 0, 100, 0.5);
+    animation: fadeIn 1.5s ease forwards;
+}
+
+/* أسماءكم فوق */
+.names {
+    font-size: 28px;
+    color: #fff;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.6);
+    margin-bottom: 20px;
+}
+
+/* القلب */
+.heart-container {
+    margin: 0 auto 20px auto;
+    width: 150px;
+    height: 150px;
+}
+
+#heart path {
+    transform-origin: center;
+    animation: heartbeat 1s infinite;
+}
+
+/* النص تحت القلب */
+.love-text {
+    color: #fff;
+    font-size: 18px;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.5);
+}
+
+/* خانة الباسورد */
+#password {
+    width: 80%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.5);
+    outline: none;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 20px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    transition: 0.3s;
+}
+
+#password::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+#password:focus {
+    border-color: #ff007f;
+    box-shadow: 0 0 10px rgba(255,0,127,0.5);
+}
+
+/* زر الضغط */
+#open-heart {
+    padding: 12px 25px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(45deg, #ff007f, #ff66aa);
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255,0,127,0.4);
+}
+
+#open-heart:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 20px rgba(255,0,127,0.6);
+}
+
+/* أنيميشن القلب */
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.1); }
+    50% { transform: scale(1); }
+    75% { transform: scale(1.1); }
+}
+
+/* FadeIn للجروب */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translate(-50%, -60%); }
+    to { opacity: 1; transform: translate(-50%, -50%); }
+}
+/* زر الرجوع */
+.back-btn {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    cursor: pointer;
+    color: #fff;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #ff007f;
+}
+
+/* جروب العداد */
+.counter-group {
+    margin-top: 40px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 18px;
+}
+
+/* جروب الرسالة */
+.message-group {
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    color: #fff;
+    font-size: 17px;
+    min-height: 80px;
+}
+/* =========================
+   زر الرجوع
+========================= */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    padding: 8px 15px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255,0,127,0.4);
+    box-shadow: 0 0 15px rgba(255,0,127,0.8);
+    transform: scale(1.05);
+}
+
+/* =========================
+   جروب العداد
+========================= */
+.counter-group {
+    margin-top: 60px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 40px rgba(255,0,127,0.3);
+    animation: fadeInUp 1s ease forwards;
+}
+
+/* عنوان العداد */
+.counter-title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #fff;
+    text-shadow: 0 0 20px #ff007f;
+}
+
+/* wrapper */
+.counter-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* كل مربع رقم */
+.time-box {
+    width: 95px;
+    height: 110px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(255,0,127,0.2), rgba(255,0,80,0.3));
+    backdrop-filter: blur(15px);
+    box-shadow:
+        0 0 20px rgba(255,0,127,0.4),
+        inset 0 0 15px rgba(255,255,255,0.1);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.time-box:hover {
+    transform: translateY(-8px) scale(1.07);
+    box-shadow:
+        0 0 35px rgba(255,0,127,0.9),
+        inset 0 0 20px rgba(255,255,255,0.2);
+}
+
+/* الرقم */
+.time-box span {
+    font-size: 30px;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 25px #ff007f;
+    transition: 0.3s ease;
+}
+
+/* اسم الوحدة */
+.time-box small {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #eee;
+    letter-spacing: 1px;
+}
+
+/* حركة تغيير الرقم */
+.flip {
+    transform: rotateX(180deg);
+    transition: 0.3s ease;
+}
+
+/* =========================
+   جروب الرسالة
+========================= */
+.message-group {
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 40px rgba(255,0,127,0.3);
+    animation: fadeInUp 1.3s ease forwards;
+    min-height: 120px;
+}
+
+/* نص الرسالة */
+#typed-message {
+    font-size: 18px;
+    color: #fff;
+    line-height: 1.8;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(255,0,127,0.6);
+}
+
+/* =========================
+   انيميشن دخول
+========================= */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+body {
+    min-height: 200vh; /* عشان يبقى في مساحة حركة */
+}
+/* شيل أو علّق هذا الجزء لو موجود */
+.love-container {
+    /* animation: floatUpDown 4s ease-in-out infinite; */
+}
+.love-container {
+    cursor: grab;
+    position: absolute; /* مهم عشان top تتحكم فيه */
+}
+.love-container:active {
+    cursor: grabbing;
+} 
